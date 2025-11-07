@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Cart</h2>
+{% if items %}
+<table class="table">
+  <thead>
+    <tr><th>Product</th><th>Qty</th><th>Subtotal</th></tr>
+  </thead>
+  <tbody>
+    {% for it in items %}
+      <tr>
+        <td>{{ it.product.name }}</td>
+        <td>{{ it.qty }}</td>
+        <td>{{ it.subtotal|intcomma }}₫</td>
+      </tr>
+    {% endfor %}
+    <tr>
+      <td colspan="2"><strong>Total</strong></td>
+      <td><strong>{{ total|intcomma }}₫</strong></td>
+    </tr>
+  </tbody>
+</table>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}
